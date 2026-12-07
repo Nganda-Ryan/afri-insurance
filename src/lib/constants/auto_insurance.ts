@@ -489,15 +489,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 7732, dr: 2000, ipt: 5000, prime_nette: 14732, accessoires: 2500, fichier_central: 500, tva: 3413, carte_rose: 1000, prime_ttc: 22145 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 10739, dr: 2000, ipt: 5000, prime_nette: 17739, accessoires: 2500, fichier_central: 500, tva: 3992, carte_rose: 1000, prime_ttc: 25731 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 16110, dr: 2000, ipt: 5000, prime_nette: 23110, accessoires: 2500, fichier_central: 500, tva: 5026, carte_rose: 1000, prime_ttc: 32136 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 18580, dr: 2000, ipt: 5000, prime_nette: 25580, accessoires: 2500, fichier_central: 500, tva: 5502, carte_rose: 1000, prime_ttc: 35082 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 22984, dr: 2000, ipt: 5000, prime_nette: 29984, accessoires: 2500, fichier_central: 500, tva: 6349, carte_rose: 1000, prime_ttc: 40333 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 26850, dr: 2000, ipt: 5000, prime_nette: 33850, accessoires: 2500, fichier_central: 500, tva: 7094, carte_rose: 1000, prime_ttc: 44944 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 30930, dr: 2000, ipt: 5000, prime_nette: 37930, accessoires: 2500, fichier_central: 500, tva: 7879, carte_rose: 1000, prime_ttc: 49809 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 34045, dr: 2000, ipt: 5000, prime_nette: 41045, accessoires: 2500, fichier_central: 500, tva: 8479, carte_rose: 1000, prime_ttc: 53524 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 38078, dr: 2000, ipt: 5000, prime_nette: 45078, accessoires: 2500, fichier_central: 500, tva: 9255, carte_rose: 1000, prime_ttc: 58333 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 7732, dr: 2000, ipt: 5000, prime_nette: 14732, accessoires: 2500, fichier_central: 500, tva: 3413, carte_rose: 1000, prime_ttc: 22145 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 10739, dr: 2000, ipt: 5000, prime_nette: 17739, accessoires: 2500, fichier_central: 500, tva: 3992, carte_rose: 1000, prime_ttc: 25731 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 16110, dr: 2000, ipt: 5000, prime_nette: 23110, accessoires: 2500, fichier_central: 500, tva: 5026, carte_rose: 1000, prime_ttc: 32136 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 18580, dr: 2000, ipt: 5000, prime_nette: 25580, accessoires: 2500, fichier_central: 500, tva: 5502, carte_rose: 1000, prime_ttc: 35082 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 22984, dr: 2000, ipt: 5000, prime_nette: 29984, accessoires: 2500, fichier_central: 500, tva: 6349, carte_rose: 1000, prime_ttc: 40333 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 26850, dr: 2000, ipt: 5000, prime_nette: 33850, accessoires: 2500, fichier_central: 500, tva: 7094, carte_rose: 1000, prime_ttc: 44944 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 30930, dr: 2000, ipt: 5000, prime_nette: 37930, accessoires: 2500, fichier_central: 500, tva: 7879, carte_rose: 1000, prime_ttc: 49809 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 34045, dr: 2000, ipt: 5000, prime_nette: 41045, accessoires: 2500, fichier_central: 500, tva: 8479, carte_rose: 1000, prime_ttc: 53524 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 38078, dr: 2000, ipt: 5000, prime_nette: 45078, accessoires: 2500, fichier_central: 500, tva: 9255, carte_rose: 1000, prime_ttc: 58333 } }
               ]
             }
           ],
@@ -517,15 +517,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 9277, dr: 2000, ipt: 5000, prime_nette: 16277, accessoires: 2500, fichier_central: 500, tva: 3711, carte_rose: 1000, prime_ttc: 23988 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 12886, dr: 2000, ipt: 5000, prime_nette: 19886, accessoires: 2500, fichier_central: 500, tva: 4406, carte_rose: 1000, prime_ttc: 28292 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 19332, dr: 2000, ipt: 5000, prime_nette: 26332, accessoires: 2500, fichier_central: 500, tva: 5646, carte_rose: 1000, prime_ttc: 35978 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 22295, dr: 2000, ipt: 5000, prime_nette: 29295, accessoires: 2500, fichier_central: 500, tva: 6217, carte_rose: 1000, prime_ttc: 39512 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 27580, dr: 2000, ipt: 5000, prime_nette: 34580, accessoires: 2500, fichier_central: 500, tva: 7234, carte_rose: 1000, prime_ttc: 45814 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 32220, dr: 2000, ipt: 5000, prime_nette: 39220, accessoires: 2500, fichier_central: 500, tva: 8127, carte_rose: 1000, prime_ttc: 51347 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 37116, dr: 2000, ipt: 5000, prime_nette: 44116, accessoires: 2500, fichier_central: 500, tva: 9070, carte_rose: 1000, prime_ttc: 57186 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 40854, dr: 2000, ipt: 5000, prime_nette: 47854, accessoires: 2500, fichier_central: 500, tva: 9789, carte_rose: 1000, prime_ttc: 61643 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 45694, dr: 2000, ipt: 5000, prime_nette: 52694, accessoires: 2500, fichier_central: 500, tva: 10721, carte_rose: 1000, prime_ttc: 67415 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 9277, dr: 2000, ipt: 5000, prime_nette: 16277, accessoires: 2500, fichier_central: 500, tva: 3711, carte_rose: 1000, prime_ttc: 23988 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 12886, dr: 2000, ipt: 5000, prime_nette: 19886, accessoires: 2500, fichier_central: 500, tva: 4406, carte_rose: 1000, prime_ttc: 28292 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 19332, dr: 2000, ipt: 5000, prime_nette: 26332, accessoires: 2500, fichier_central: 500, tva: 5646, carte_rose: 1000, prime_ttc: 35978 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 22295, dr: 2000, ipt: 5000, prime_nette: 29295, accessoires: 2500, fichier_central: 500, tva: 6217, carte_rose: 1000, prime_ttc: 39512 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 27580, dr: 2000, ipt: 5000, prime_nette: 34580, accessoires: 2500, fichier_central: 500, tva: 7234, carte_rose: 1000, prime_ttc: 45814 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 32220, dr: 2000, ipt: 5000, prime_nette: 39220, accessoires: 2500, fichier_central: 500, tva: 8127, carte_rose: 1000, prime_ttc: 51347 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 37116, dr: 2000, ipt: 5000, prime_nette: 44116, accessoires: 2500, fichier_central: 500, tva: 9070, carte_rose: 1000, prime_ttc: 57186 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 40854, dr: 2000, ipt: 5000, prime_nette: 47854, accessoires: 2500, fichier_central: 500, tva: 9789, carte_rose: 1000, prime_ttc: 61643 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 45694, dr: 2000, ipt: 5000, prime_nette: 52694, accessoires: 2500, fichier_central: 500, tva: 10721, carte_rose: 1000, prime_ttc: 67415 } }
               ]
             }
           ],
@@ -985,15 +985,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 7409, dr: 2000, ipt: 5000, prime_nette: 14409, accessoires: 2500, fichier_central: 500, tva: 3351, carte_rose: 1000, prime_ttc: 21760 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 10291, dr: 2000, ipt: 5000, prime_nette: 17291, accessoires: 2500, fichier_central: 500, tva: 3906, carte_rose: 1000, prime_ttc: 25197 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 15439, dr: 2000, ipt: 5000, prime_nette: 22439, accessoires: 2500, fichier_central: 500, tva: 4897, carte_rose: 1000, prime_ttc: 31336 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 17805, dr: 2000, ipt: 5000, prime_nette: 24805, accessoires: 2500, fichier_central: 500, tva: 5352, carte_rose: 1000, prime_ttc: 34157 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 22026, dr: 2000, ipt: 5000, prime_nette: 29026, accessoires: 2500, fichier_central: 500, tva: 6165, carte_rose: 1000, prime_ttc: 39191 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 25731, dr: 2000, ipt: 5000, prime_nette: 32731, accessoires: 2500, fichier_central: 500, tva: 6878, carte_rose: 1000, prime_ttc: 43609 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 29641, dr: 2000, ipt: 5000, prime_nette: 36641, accessoires: 2500, fichier_central: 500, tva: 7631, carte_rose: 1000, prime_ttc: 48272 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 32627, dr: 2000, ipt: 5000, prime_nette: 39627, accessoires: 2500, fichier_central: 500, tva: 8206, carte_rose: 1000, prime_ttc: 51833 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 36492, dr: 2000, ipt: 5000, prime_nette: 43492, accessoires: 2500, fichier_central: 500, tva: 8950, carte_rose: 1000, prime_ttc: 56442 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 7409, dr: 2000, ipt: 5000, prime_nette: 14409, accessoires: 2500, fichier_central: 500, tva: 3351, carte_rose: 1000, prime_ttc: 21760 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 10291, dr: 2000, ipt: 5000, prime_nette: 17291, accessoires: 2500, fichier_central: 500, tva: 3906, carte_rose: 1000, prime_ttc: 25197 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 15439, dr: 2000, ipt: 5000, prime_nette: 22439, accessoires: 2500, fichier_central: 500, tva: 4897, carte_rose: 1000, prime_ttc: 31336 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 17805, dr: 2000, ipt: 5000, prime_nette: 24805, accessoires: 2500, fichier_central: 500, tva: 5352, carte_rose: 1000, prime_ttc: 34157 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 22026, dr: 2000, ipt: 5000, prime_nette: 29026, accessoires: 2500, fichier_central: 500, tva: 6165, carte_rose: 1000, prime_ttc: 39191 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 25731, dr: 2000, ipt: 5000, prime_nette: 32731, accessoires: 2500, fichier_central: 500, tva: 6878, carte_rose: 1000, prime_ttc: 43609 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 29641, dr: 2000, ipt: 5000, prime_nette: 36641, accessoires: 2500, fichier_central: 500, tva: 7631, carte_rose: 1000, prime_ttc: 48272 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 32627, dr: 2000, ipt: 5000, prime_nette: 39627, accessoires: 2500, fichier_central: 500, tva: 8206, carte_rose: 1000, prime_ttc: 51833 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 36492, dr: 2000, ipt: 5000, prime_nette: 43492, accessoires: 2500, fichier_central: 500, tva: 8950, carte_rose: 1000, prime_ttc: 56442 } }
               ]
             }
           ],
@@ -1013,15 +1013,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 8891, dr: 2000, ipt: 5000, prime_nette: 15891, accessoires: 2500, fichier_central: 500, tva: 3637, carte_rose: 1000, prime_ttc: 23528 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 12349, dr: 2000, ipt: 5000, prime_nette: 19349, accessoires: 2500, fichier_central: 500, tva: 4302, carte_rose: 1000, prime_ttc: 27651 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 18527, dr: 2000, ipt: 5000, prime_nette: 25527, accessoires: 2500, fichier_central: 500, tva: 5491, carte_rose: 1000, prime_ttc: 35018 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 21366, dr: 2000, ipt: 5000, prime_nette: 28366, accessoires: 2500, fichier_central: 500, tva: 6038, carte_rose: 1000, prime_ttc: 38404 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 26430, dr: 2000, ipt: 5000, prime_nette: 33430, accessoires: 2500, fichier_central: 500, tva: 7013, carte_rose: 1000, prime_ttc: 44443 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 30878, dr: 2000, ipt: 5000, prime_nette: 37878, accessoires: 2500, fichier_central: 500, tva: 7869, carte_rose: 1000, prime_ttc: 49747 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 35570, dr: 2000, ipt: 5000, prime_nette: 42570, accessoires: 2500, fichier_central: 500, tva: 8772, carte_rose: 1000, prime_ttc: 55342 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 39152, dr: 2000, ipt: 5000, prime_nette: 46152, accessoires: 2500, fichier_central: 500, tva: 9462, carte_rose: 1000, prime_ttc: 59614 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 43790, dr: 2000, ipt: 5000, prime_nette: 50790, accessoires: 2500, fichier_central: 500, tva: 10355, carte_rose: 1000, prime_ttc: 65145 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 8891, dr: 2000, ipt: 5000, prime_nette: 15891, accessoires: 2500, fichier_central: 500, tva: 3637, carte_rose: 1000, prime_ttc: 23528 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 12349, dr: 2000, ipt: 5000, prime_nette: 19349, accessoires: 2500, fichier_central: 500, tva: 4302, carte_rose: 1000, prime_ttc: 27651 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 18527, dr: 2000, ipt: 5000, prime_nette: 25527, accessoires: 2500, fichier_central: 500, tva: 5491, carte_rose: 1000, prime_ttc: 35018 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 21366, dr: 2000, ipt: 5000, prime_nette: 28366, accessoires: 2500, fichier_central: 500, tva: 6038, carte_rose: 1000, prime_ttc: 38404 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 26430, dr: 2000, ipt: 5000, prime_nette: 33430, accessoires: 2500, fichier_central: 500, tva: 7013, carte_rose: 1000, prime_ttc: 44443 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 30878, dr: 2000, ipt: 5000, prime_nette: 37878, accessoires: 2500, fichier_central: 500, tva: 7869, carte_rose: 1000, prime_ttc: 49747 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 35570, dr: 2000, ipt: 5000, prime_nette: 42570, accessoires: 2500, fichier_central: 500, tva: 8772, carte_rose: 1000, prime_ttc: 55342 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 39152, dr: 2000, ipt: 5000, prime_nette: 46152, accessoires: 2500, fichier_central: 500, tva: 9462, carte_rose: 1000, prime_ttc: 59614 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 43790, dr: 2000, ipt: 5000, prime_nette: 50790, accessoires: 2500, fichier_central: 500, tva: 10355, carte_rose: 1000, prime_ttc: 65145 } }
               ]
             }
           ],
@@ -1481,15 +1481,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 7087, dr: 2000, ipt: 5000, prime_nette: 14087, accessoires: 2500, fichier_central: 500, tva: 3289, carte_rose: 1000, prime_ttc: 21376 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 9844, dr: 2000, ipt: 5000, prime_nette: 16844, accessoires: 2500, fichier_central: 500, tva: 3820, carte_rose: 1000, prime_ttc: 24664 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 14768, dr: 2000, ipt: 5000, prime_nette: 21768, accessoires: 2500, fichier_central: 500, tva: 4768, carte_rose: 1000, prime_ttc: 30536 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 17031, dr: 2000, ipt: 5000, prime_nette: 24031, accessoires: 2500, fichier_central: 500, tva: 5203, carte_rose: 1000, prime_ttc: 33234 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 21068, dr: 2000, ipt: 5000, prime_nette: 28068, accessoires: 2500, fichier_central: 500, tva: 5981, carte_rose: 1000, prime_ttc: 38049 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 24613, dr: 2000, ipt: 5000, prime_nette: 31613, accessoires: 2500, fichier_central: 500, tva: 6663, carte_rose: 1000, prime_ttc: 42276 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 28353, dr: 2000, ipt: 5000, prime_nette: 35353, accessoires: 2500, fichier_central: 500, tva: 7383, carte_rose: 1000, prime_ttc: 46736 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 31208, dr: 2000, ipt: 5000, prime_nette: 38208, accessoires: 2500, fichier_central: 500, tva: 7933, carte_rose: 1000, prime_ttc: 50141 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 34905, dr: 2000, ipt: 5000, prime_nette: 41905, accessoires: 2500, fichier_central: 500, tva: 8644, carte_rose: 1000, prime_ttc: 54549 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 7087, dr: 2000, ipt: 5000, prime_nette: 14087, accessoires: 2500, fichier_central: 500, tva: 3289, carte_rose: 1000, prime_ttc: 21376 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 9844, dr: 2000, ipt: 5000, prime_nette: 16844, accessoires: 2500, fichier_central: 500, tva: 3820, carte_rose: 1000, prime_ttc: 24664 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 14768, dr: 2000, ipt: 5000, prime_nette: 21768, accessoires: 2500, fichier_central: 500, tva: 4768, carte_rose: 1000, prime_ttc: 30536 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 17031, dr: 2000, ipt: 5000, prime_nette: 24031, accessoires: 2500, fichier_central: 500, tva: 5203, carte_rose: 1000, prime_ttc: 33234 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 21068, dr: 2000, ipt: 5000, prime_nette: 28068, accessoires: 2500, fichier_central: 500, tva: 5981, carte_rose: 1000, prime_ttc: 38049 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 24613, dr: 2000, ipt: 5000, prime_nette: 31613, accessoires: 2500, fichier_central: 500, tva: 6663, carte_rose: 1000, prime_ttc: 42276 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 28353, dr: 2000, ipt: 5000, prime_nette: 35353, accessoires: 2500, fichier_central: 500, tva: 7383, carte_rose: 1000, prime_ttc: 46736 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 31208, dr: 2000, ipt: 5000, prime_nette: 38208, accessoires: 2500, fichier_central: 500, tva: 7933, carte_rose: 1000, prime_ttc: 50141 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 34905, dr: 2000, ipt: 5000, prime_nette: 41905, accessoires: 2500, fichier_central: 500, tva: 8644, carte_rose: 1000, prime_ttc: 54549 } }
               ]
             }
           ],
@@ -1509,15 +1509,15 @@ export const AUTO_INSURANCE_PRODUCT_DATA: AutoInsuranceProductData = {
               label: "365 Jrs (1 an)",
               jours: 365,
               tarifs: [
-                { puissance_essence: "Inférieur à < 50 cm3", puissance_diesel: null, details_prime: { rc: 8504, dr: 2000, ipt: 5000, prime_nette: 15504, accessoires: 2500, fichier_central: 500, tva: 3562, carte_rose: 1000, prime_ttc: 23066 } },
-                { puissance_essence: "51 cm3 à 125 cm3 (1CV)", puissance_diesel: null, details_prime: { rc: 11812, dr: 2000, ipt: 5000, prime_nette: 18812, accessoires: 2500, fichier_central: 500, tva: 4199, carte_rose: 1000, prime_ttc: 27011 } },
-                { puissance_essence: "Scooter", puissance_diesel: null, details_prime: { rc: 17721, dr: 2000, ipt: 5000, prime_nette: 24721, accessoires: 2500, fichier_central: 500, tva: 5336, carte_rose: 1000, prime_ttc: 34057 } },
-                { puissance_essence: "126cm3 à 175cm3 (2CV)", puissance_diesel: null, details_prime: { rc: 20437, dr: 2000, ipt: 5000, prime_nette: 27437, accessoires: 2500, fichier_central: 500, tva: 5859, carte_rose: 1000, prime_ttc: 37296 } },
-                { puissance_essence: "176cm3 à 250cm3", puissance_diesel: null, details_prime: { rc: 25281, dr: 2000, ipt: 5000, prime_nette: 3281, accessoires: 2500, fichier_central: 500, tva: 6792, carte_rose: 1000, prime_ttc: 43073 } },
-                { puissance_essence: "251cm3 à 350cm3", puissance_diesel: null, details_prime: { rc: 29535, dr: 2000, ipt: 5000, prime_nette: 36535, accessoires: 2500, fichier_central: 500, tva: 7610, carte_rose: 1000, prime_ttc: 48145 } },
-                { puissance_essence: "352cm3 à 500cm3", puissance_diesel: null, details_prime: { rc: 34023, dr: 2000, ipt: 5000, prime_nette: 41023, accessoires: 2500, fichier_central: 500, tva: 8474, carte_rose: 1000, prime_ttc: 53497 } },
-                { puissance_essence: "501cm3 à 625cm3", puissance_diesel: null, details_prime: { rc: 37450, dr: 2000, ipt: 5000, prime_nette: 44450, accessoires: 2500, fichier_central: 500, tva: 9134, carte_rose: 1000, prime_ttc: 57584 } },
-                { puissance_essence: "Supérieur à 625cm3", puissance_diesel: null, details_prime: { rc: 41886, dr: 2000, ipt: 5000, prime_nette: 48886, accessoires: 2500, fichier_central: 500, tva: 9988, carte_rose: 1000, prime_ttc: 62874 } }
+                { caracteristique: "Inférieur à < 50 cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 8504, dr: 2000, ipt: 5000, prime_nette: 15504, accessoires: 2500, fichier_central: 500, tva: 3562, carte_rose: 1000, prime_ttc: 23066 } },
+                { caracteristique: "51 cm3 à 125 cm3 (1CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 11812, dr: 2000, ipt: 5000, prime_nette: 18812, accessoires: 2500, fichier_central: 500, tva: 4199, carte_rose: 1000, prime_ttc: 27011 } },
+                { caracteristique: "Scooter", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 17721, dr: 2000, ipt: 5000, prime_nette: 24721, accessoires: 2500, fichier_central: 500, tva: 5336, carte_rose: 1000, prime_ttc: 34057 } },
+                { caracteristique: "126cm3 à 175cm3 (2CV)", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 20437, dr: 2000, ipt: 5000, prime_nette: 27437, accessoires: 2500, fichier_central: 500, tva: 5859, carte_rose: 1000, prime_ttc: 37296 } },
+                { caracteristique: "176cm3 à 250cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 25281, dr: 2000, ipt: 5000, prime_nette: 32281, accessoires: 2500, fichier_central: 500, tva: 6792, carte_rose: 1000, prime_ttc: 43073 } },
+                { caracteristique: "251cm3 à 350cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 29535, dr: 2000, ipt: 5000, prime_nette: 36535, accessoires: 2500, fichier_central: 500, tva: 7610, carte_rose: 1000, prime_ttc: 48145 } },
+                { caracteristique: "352cm3 à 500cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 34023, dr: 2000, ipt: 5000, prime_nette: 41023, accessoires: 2500, fichier_central: 500, tva: 8474, carte_rose: 1000, prime_ttc: 53497 } },
+                { caracteristique: "501cm3 à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 37450, dr: 2000, ipt: 5000, prime_nette: 44450, accessoires: 2500, fichier_central: 500, tva: 9134, carte_rose: 1000, prime_ttc: 57584 } },
+                { caracteristique: "Supérieur à 625cm3", puissance_essence: null, puissance_diesel: null, details_prime: { rc: 41886, dr: 2000, ipt: 5000, prime_nette: 48886, accessoires: 2500, fichier_central: 500, tva: 9988, carte_rose: 1000, prime_ttc: 62874 } }
               ]
             }
           ],

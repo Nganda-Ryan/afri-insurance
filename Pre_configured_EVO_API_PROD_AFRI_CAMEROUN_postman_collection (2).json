@@ -1,0 +1,637 @@
+{
+  "info": {
+    "_postman_id": "4f8fc0d8-4041-44a6-bc97-37fe5e49475d",
+    "name": "Pre-configured EVO-API PROD AFRI_CAMEROUN",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53791608"
+  },
+  "item": [
+    {
+      "name": "01 - OAuth authentication",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "basic",
+          "basic": [
+            {
+              "key": "username",
+              "value": "OM_RWANDA",
+              "type": "string"
+            },
+            {
+              "key": "password",
+              "value": "ewa@wDWQ412=AD",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "grant_type",
+              "value": "client_credentials",
+              "type": "text"
+            },
+            {
+              "key": "scope",
+              "value": "urn:axa.partners.sales.individual.travel.quotesrequests.write urn:axa.partners.sales.individual.travel.policies.write",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}token",
+          "host": [
+            "{{base_url}}token"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02 -  Get Quote",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE2NzYwNDg3MTksIm5iZiI6MTY3NjA0ODcxOSwiZXhwIjoxNjc2MDUyMzE5LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiZGVtby1uaWdlcmlhIiwidHlwZSI6InRva2VuIn19.CwLLpWkI_Xwm79QoUUj2EOBkYyauKs2YXwPrK_k5GCo"
+          },
+          {
+            "key": "x-quote-mode",
+            "value": "LIVE",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"context\": {\r\n        \"currency\": \"Franc CFA\",\r\n        \"country\": \"Cameroun\",\r\n        \"language\": \"FR\"\r\n        /* \"language\": \"EN\"*/\r\n    },\r\n    \"product_criteria\": {\r\n\r\n            \"category\": \"Standard\",\r\n       /*  \"category\": \"Pèlerinage\",*/\r\n          /* \"category\": \"Etudiant\", */\r\n        \"catalog\": {\r\n            \"reference\": \"81TS0124\"\r\n        }\r\n    },\r\n    \"travel\": {\r\n        \"destination_area\": \"Tous les lieux saints du monde entier, sans distinction de religion, expt ceux situés dans les pays Schengen\",\r\n        /* \"destination_area\": \"Tous les pays africains et îles périphériques, expt le pays de résidence\", */\r\n        /*  \"destination_area\": \"Tous les pays du continent européens et les îles périphériques\",*/\r\n        /* \"destination_area\": \"Tous les pays du monde entier, expt le pays de résidence\", */\r\n        /* \"destination_area\": \"Tous les pays membres de l’espace Schengen\", */\r\n        /* \"destination_area\": \"Tous les pays du monde, expt le pays de résidence\", */\r\n        \"start_date\": \"2027-01-07\",\r\n        \"end_date\": \"2027-07-10\",\r\n        \"travelers\": {\r\n            \"composition\": \"single\",\r\n            /* \"composition\": \"group\", */\r\n            \"types\": {\r\n                \"adult\": 1,\r\n                \"children\": 0,\r\n                \"senior\": 0\r\n            },\r\n            \"oldest_traveler_age\": 30\r\n        }\r\n    }\r\n\r\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}travel/quotes_requests",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "quotes_requests"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03 - Subscribe Policy",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{om_access_token}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"subscription_country\": \"Maroc\",\n    \"language_code\": \"en\",\n    /* \"language_code\": \"fr\", */\n    \"quote_code\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTYwNDksIm5iZiI6MTc4MDk5NjA0OSwiZXhwIjoxNzgyNzI0MDU2LCJkYXRhIjp7Im5hbWUiOiJTY2hlbmdlbiAoIDE4IC0gNjUgKSIsImNvbXBvc2l0aW9uIjoic2luZ2xlIiwicHJpY2VzIjp7InByaWNlX2FmdGVyX2Rpc2NvdW50X2luY2xfdGF4IjoiNTU4MjkuNTgxIiwicHJlbWl1bV9hZnRlcl9kaXNjb3VudF9leGNsX3RheCI6IjU1ODI5LjU4MSIsInByaWNlX25ldCI6IjUxLjAwMCIsInRvdGFsX2Rpc2NvdW50IjowfSwiYXR0YWNobWVudHMiOlt7Im5hbWUiOm51bGwsImlzX3Rlcm1zX2FuZF9jb25kaXRpb25zIjp0cnVlLCJpbmNsdWRlZF9pbl9lc2lnbmF0dXJlIjpmYWxzZSwiY29udGVudF91cmwiOiJodHRwczovL2FnZW50LWRpc3RyaWJ1dGlvbi1jaGFubmVsLmNvbS9tZWRpYS9jb25kaXRpb24vIn1dLCJkdXJhdGlvbiI6MTg1LCJndWFyYW50ZWVzIjpbeyJjb2RlIjoiQXNzaXN0YW5jZS1pbnRlcnByLS10YXRyaWF0LSIsImxhYmVsIjoiQXNzaXN0YW5jZSBpbnRlcnByXHUwMGU5dGF0cmlhdCAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJJbmZvcm1hdGlvbnMtanVyaWRpcXVlcy0iLCJsYWJlbCI6IkluZm9ybWF0aW9ucyBqdXJpZGlxdWVzICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFiYW5kb24tZHUtdi0taGljdWxlLSIsImxhYmVsIjoiQWJhbmRvbiBkdSB2XHUwMGU5aGljdWxlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlByb2xvbmdhdGlvbi1kZS1zLS1qb3VyLSIsImxhYmVsIjoiUHJvbG9uZ2F0aW9uIGRlIHNcdTAwZTlqb3VyICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkF2YW5jZS1mcmFpcy1tLS1kaWNhdXgtIiwibGFiZWwiOiJBdmFuY2UgZnJhaXMgbVx1MDBlOWRpY2F1eCAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBaWRlLS0tLWxhLXJlY2hlcmNoZS1kLWVtcGxvaS0iLCJsYWJlbCI6IkFpZGUgXHUwMGUwIGxhIHJlY2hlcmNoZSBkJ2VtcGxvaSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJSLS1jdXAtLXJhdGlvbi1kdS12LS1oaWN1bGUtIiwibGFiZWwiOiJSXHUwMGU5Y3VwXHUwMGU5cmF0aW9uIGR1IHZcdTAwZTloaWN1bGUgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUmV0b3VyLWFudGljaXAtLS0iLCJsYWJlbCI6IlJldG91ciBhbnRpY2lwXHUwMGU5ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFzc2lzdGFuY2UtaW50ZXJpbS0iLCJsYWJlbCI6IkFzc2lzdGFuY2UgaW50ZXJpbSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBc3N1cmFuY2UtcGVydGVzLWRlLWdhaW5zLSIsImxhYmVsIjoiQXNzdXJhbmNlIHBlcnRlcyBkZSBnYWlucyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJFbnZvaS1kZS1tLS1kaWNhbWVudHMtLS0tbC0tLXRyYW5nZXItIiwibGFiZWwiOiJFbnZvaSBkZSBtXHUwMGU5ZGljYW1lbnRzIFx1MDBlMCBsIFx1MDBlOXRyYW5nZXIgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQ2hhdWZmZXVyLWRlLXJlbXBsYWNlbWVudC0iLCJsYWJlbCI6IkNoYXVmZmV1ciBkZSByZW1wbGFjZW1lbnQgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUGVyc29ubmVsLWRlLXJlbXBsYWNlbWVudC0iLCJsYWJlbCI6IlBlcnNvbm5lbCBkZSByZW1wbGFjZW1lbnQgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiRW52b2ktZGUtcGktLWNlcy1kLS10YWNoLS1lcy0iLCJsYWJlbCI6IkVudm9pIGRlIHBpXHUwMGU4Y2VzIGRcdTAwZTl0YWNoXHUwMGU5ZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiVHJhbnNmZXJ0cy1lbi10YXhpLSIsImxhYmVsIjoiVHJhbnNmZXJ0cyBlbiB0YXhpICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlJlY2hlcmNoZS1ldC1saXZyYWlzb24tZC1vYmpldHMtIiwibGFiZWwiOiJSZWNoZXJjaGUgZXQgbGl2cmFpc29uIGQgb2JqZXRzICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkluZm9ybWF0aW9uLWp1cmlkaXF1ZS0iLCJsYWJlbCI6IkluZm9ybWF0aW9uIGp1cmlkaXF1ZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJGb3JmYWl0LW9icy0tcXVlcy0iLCJsYWJlbCI6IkZvcmZhaXQgb2JzXHUwMGU4cXVlcyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJQb3Vyc3VpdGUtdm95YWdlLSIsImxhYmVsIjoiUG91cnN1aXRlIHZveWFnZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJWLS1oaWN1bGUtZGUtcmVtcGxhY2VtZW50LSIsImxhYmVsIjoiVlx1MDBlOWhpY3VsZSBkZSByZW1wbGFjZW1lbnQgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUmVtcGxhY2VtZW50LWRlLXBhcGllcnMtb2ZmaWNpZWxzLSIsImxhYmVsIjoiUmVtcGxhY2VtZW50IGRlIHBhcGllcnMgb2ZmaWNpZWxzICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlJldG91ci1kZXMtZW5mYW50cy0iLCJsYWJlbCI6IlJldG91ciBkZXMgZW5mYW50cyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJELS1wYW5uYWdlLVJlbW9ycXVhZ2UtIiwibGFiZWwiOiJEXHUwMGU5cGFubmFnZSBSZW1vcnF1YWdlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlItLXBhcmF0aW9uLXYtLWhpY3VsZS0iLCJsYWJlbCI6IlJcdTAwZTlwYXJhdGlvbiB2XHUwMGU5aGljdWxlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlJhcGF0cmllbWVudC1kZS12LS1oaWN1bGUtIiwibGFiZWwiOiJSYXBhdHJpZW1lbnQgZGUgdlx1MDBlOWhpY3VsZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBc3Npc3RhbmNlLS1jcmV2YWlzb24tIiwibGFiZWwiOiJBc3Npc3RhbmNlOiBjcmV2YWlzb24gIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQXZhbmNlLWRlLWZvbmRzLU0tLWRpY2FsLSIsImxhYmVsIjoiQXZhbmNlIGRlIGZvbmRzIE1cdTAwZTlkaWNhbCAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJSZXRvdXItZGVzLWItLW4tLWZpY2lhaXJlcy0iLCJsYWJlbCI6IlJldG91ciBkZXMgYlx1MDBlOW5cdTAwZTlmaWNpYWlyZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUmV0b3VyLWRvbWljaWxlLSIsImxhYmVsIjoiUmV0b3VyIGRvbWljaWxlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFjYy0tcy1hdS1yLS1zZWF1LWRlLXNvaW5zLWQtQVhBLUFzc2lzdGFuY2UtIiwibGFiZWwiOiJBY2NcdTAwZThzIGF1IHJcdTAwZTlzZWF1IGRlIHNvaW5zIGQgQVhBIEFzc2lzdGFuY2UgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiSW1tb2JpbGlzYXRpb24tc3VyLXBsYWNlLSIsImxhYmVsIjoiSW1tb2JpbGlzYXRpb24gc3VyIHBsYWNlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkdhcmRpZW5uYWdlLXYtLWhpY3VsZS0iLCJsYWJlbCI6IkdhcmRpZW5uYWdlIHZcdTAwZTloaWN1bGUgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiVHJhbnNtaXNzaW9uLWRlLW1lc3NhZ2UtdXJnZW50LSIsImxhYmVsIjoiVHJhbnNtaXNzaW9uIGRlIG1lc3NhZ2UgdXJnZW50ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkZyYWlzLWQtYXZvY2F0LS1tLS1kaWNhbC0tIiwibGFiZWwiOiJGcmFpcyBkJ2F2b2NhdCAobVx1MDBlOWRpY2FsKSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJQcm90ZWN0aW9uLWp1cmlkaXF1ZS0iLCJsYWJlbCI6IlByb3RlY3Rpb24ganVyaWRpcXVlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlJhcGF0cmllbWVudC1lbi1jYXMtZGUtZC0tYy0tcy0iLCJsYWJlbCI6IlJhcGF0cmllbWVudCBlbiBjYXMgZGUgZFx1MDBlOWNcdTAwZThzICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFjY3VlaWwtYS0tcm9wb3J0LSIsImxhYmVsIjoiQWNjdWVpbCBhXHUwMGU5cm9wb3J0ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFzc3VyYW5jZS1iYWdhZ2VzLSIsImxhYmVsIjoiQXNzdXJhbmNlIGJhZ2FnZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiSW50ZXJydXB0aW9uLWRlLXZveWFnZS0iLCJsYWJlbCI6IkludGVycnVwdGlvbiBkZSB2b3lhZ2UgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiU2VydmljZS1kZS1yLS1zZXJ2YXRpb25zLXNwZWN0YWNsZXMtZXQtbWFuaWZlc3RhdGlvbnMtZGl2ZXJzZXMtIiwibGFiZWwiOiJTZXJ2aWNlIGRlIHJcdTAwZTlzZXJ2YXRpb25zIHNwZWN0YWNsZXMgZXQgbWFuaWZlc3RhdGlvbnMgZGl2ZXJzZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiT3V2ZXJ0dXJlLWRlLWNvZmZyZS1mb3J0LSIsImxhYmVsIjoiT3V2ZXJ0dXJlIGRlIGNvZmZyZSBmb3J0ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFzc3VyYW5jZS1yZXNwb25zYWJpbGl0LS0tY2l2aWxlLXZpZS1wcml2LS1lLSIsImxhYmVsIjoiQXNzdXJhbmNlIHJlc3BvbnNhYmlsaXRcdTAwZTkgY2l2aWxlIHZpZSBwcml2XHUwMGU5ZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBdmFuY2UtZGUtZm9uZHMtVGVjaG5pcXVlLSIsImxhYmVsIjoiQXZhbmNlIGRlIGZvbmRzIFRlY2huaXF1ZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBc3N1cmFuY2UtYmFnYWdlcy0iLCJsYWJlbCI6IkFzc3VyYW5jZSBiYWdhZ2VzICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IlByLS1zZW5jZS1hdXgtb2JzLS1xdWVzLSIsImxhYmVsIjoiUHJcdTAwZTlzZW5jZSBhdXggb2JzXHUwMGU4cXVlcyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJPcmdhbmlzYXRpb24tZGUtc2VydmljZXMtcHJvZmVzc2lvbm5lbHMtIiwibGFiZWwiOiJPcmdhbmlzYXRpb24gZGUgc2VydmljZXMgcHJvZmVzc2lvbm5lbHMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiR2FyYW50aWUtZnJhaXMtbS0tZGljYXV4LSIsImxhYmVsIjoiR2FyYW50aWUgZnJhaXMgbVx1MDBlOWRpY2F1eCAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBc3Npc3RhbmNlLS1wYW5uZS1kZS1jYXJidXJhbnQtIiwibGFiZWwiOiJBc3Npc3RhbmNlOiBwYW5uZSBkZSBjYXJidXJhbnQgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiU2VydmljZS1kZS1yLS1zZXJ2YXRpb25zLWQtLXBsYWNlbWVudHMtZXQtbG9pc2lycy0tLXZhY2FuY2VzLSIsImxhYmVsIjoiU2VydmljZSBkZSByXHUwMGU5c2VydmF0aW9ucyBkXHUwMGU5cGxhY2VtZW50cyBldCBsb2lzaXJzIC0gdmFjYW5jZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQWNjb21wbGlzc2VtZW50ZXMtdC0tY2hlcy1hZG1pbmlzdHJhdGl2ZXMtcGFyLWQtLWwtLWdhdGlvbi0iLCJsYWJlbCI6IkFjY29tcGxpc3NlbWVudGVzIHRcdTAwZTJjaGVzIGFkbWluaXN0cmF0aXZlcyBwYXIgZFx1MDBlOWxcdTAwZTlnYXRpb24gIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQWlkZS0tLS1sYS1yLS1kYWN0aW9uLWR1LWNvbnN0YXQtYW1pYWJsZS0iLCJsYWJlbCI6IkFpZGUgXHUwMGUwIGxhIHJcdTAwZTlkYWN0aW9uIGR1IGNvbnN0YXQgYW1pYWJsZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJMb2NhbGlzYXRpb24tdi0taGljdWxlLSIsImxhYmVsIjoiTG9jYWxpc2F0aW9uIHZcdTAwZTloaWN1bGUgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQXNzaXN0YW5jZS1jYXJhdmFuZS0iLCJsYWJlbCI6IkFzc2lzdGFuY2UgY2FyYXZhbmUgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQXNzaXN0YW5jZS1lbi1jYXMtZGUtcGVydGUtb3UtZGUtdm9sLWRlLXBhcGllcnMtIiwibGFiZWwiOiJBc3Npc3RhbmNlIGVuIGNhcyBkZSBwZXJ0ZSBvdSBkZSB2b2wgZGUgcGFwaWVycyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBaWRlLS0tLWxhLXItLWRhY3Rpb24tZHUtY29uc3RhdC1hbWlhYmxlLSIsImxhYmVsIjoiQWlkZSBcdTAwZTAgbGEgclx1MDBlOWRhY3Rpb24gZHUgY29uc3RhdCBhbWlhYmxlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkVudm9pLWQtdW4tdGVjaG5pY2llbi0iLCJsYWJlbCI6IkVudm9pIGQndW4gdGVjaG5pY2llbiAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJBdmFuY2UtZGUtY2F1dGlvbi1wLS1uYWxlLXRlY2huaXF1ZS0iLCJsYWJlbCI6IkF2YW5jZSBkZSBjYXV0aW9uIHBcdTAwZTluYWxlIHRlY2huaXF1ZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJSYXBhdHJpZW1lbnQtbS0tZGljYWwtIiwibGFiZWwiOiJSYXBhdHJpZW1lbnQgbVx1MDBlOWRpY2FsICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkF0dGVudGUtcG91ci1yLS1wYXJhdGlvbnMtIiwibGFiZWwiOiJBdHRlbnRlIHBvdXIgclx1MDBlOXBhcmF0aW9ucyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJGcmFpcy1kZS1yZWNoZXJjaGUtZGUtc2Vjb3Vycy1ldC1kLS0tdmFjdWF0aW9uLS1tLS1kaWNhbC0tIiwibGFiZWwiOiJGcmFpcyBkZSByZWNoZXJjaGUgZGUgc2Vjb3VycyBldCBkIFx1MDBlOXZhY3VhdGlvbiAobVx1MDBlOWRpY2FsKSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJSYXBhdHJpZW1lbnQtZGVzLWJhZ2FnZXMtIiwibGFiZWwiOiJSYXBhdHJpZW1lbnQgZGVzIGJhZ2FnZXMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiSW5mb3JtYXRpb25zLXZveWFnZXMtIiwibGFiZWwiOiJJbmZvcm1hdGlvbnMgdm95YWdlcyAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJSZXRhcmQtZC1hdmlvbi0iLCJsYWJlbCI6IlJldGFyZCBkJ2F2aW9uICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkF2YW5jZS1kZS1jYXV0aW9uLXAtLW5hbGUtLW0tLWRpY2FsZS0tIiwibGFiZWwiOiJBdmFuY2UgZGUgY2F1dGlvbiBwXHUwMGU5bmFsZSAobVx1MDBlOWRpY2FsZSkgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQ29udGFjdC1NZWRpY2FsLSIsImxhYmVsIjoiQ29udGFjdCBNZWRpY2FsICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkVudm9pLWQtdW4tbS0tZGVjaW4tc3VyLXBsYWNlLSIsImxhYmVsIjoiRW52b2kgZCB1biBtXHUwMGU5ZGVjaW4gc3VyIHBsYWNlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFzc2lzdGFuY2Utdm95YWdlLSIsImxhYmVsIjoiQXNzaXN0YW5jZSB2b3lhZ2UgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUmV0b3VyLWRvbWljaWxlLS0tcG91cnN1aXRlLXZveWFnZS0iLCJsYWJlbCI6IlJldG91ciBkb21pY2lsZSAvIHBvdXJzdWl0ZSB2b3lhZ2UgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoicHJvbG9uZ2F0aW9uLWRlLXMtLWpvdXItZC11bi1wcm9jaGUtIiwibGFiZWwiOiJwcm9sb25nYXRpb24gZGUgc1x1MDBlOWpvdXIgZCd1biBwcm9jaGUgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiUmVtcGxhY2VtZW50LWRlLWx1bmV0dGVzLW91LXZlcnJlcy1kZS1jb250YWN0LSIsImxhYmVsIjoiUmVtcGxhY2VtZW50IGRlIGx1bmV0dGVzIG91IHZlcnJlcyBkZSBjb250YWN0ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFubnVsYXRpb24tZGUtdm95YWdlLSIsImxhYmVsIjoiQW5udWxhdGlvbiBkZSB2b3lhZ2UgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiQWNjb21wYWduZW1lbnQtZHUtZC0tZnVudC0iLCJsYWJlbCI6IkFjY29tcGFnbmVtZW50IGR1IGRcdTAwZTlmdW50ICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6Ik9yZ2FuaXNhdGlvbi1kZS1zZXJ2aWNlcy1wZXJzb25uZWxzLSIsImxhYmVsIjoiT3JnYW5pc2F0aW9uIGRlIHNlcnZpY2VzIHBlcnNvbm5lbHMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH0seyJjb2RlIjoiVmlzaXRlLWQtdW4tcHJvY2hlLSIsImxhYmVsIjoiVmlzaXRlIGQgdW4gcHJvY2hlICIsInN1Yl9ndWFyYW50ZWVzIjpbXSwidG90YWxfdGF4ZXMiOjB9LHsiY29kZSI6IkFzc3VyYW5jZS1yZXNwb25zYWJpbGl0LS0tY2l2aWxlLXZpZS1wcml2LS1lLSIsImxhYmVsIjoiQXNzdXJhbmNlIHJlc3BvbnNhYmlsaXRcdTAwZTkgY2l2aWxlIHZpZSBwcml2XHUwMGU5ZSAiLCJzdWJfZ3VhcmFudGVlcyI6W10sInRvdGFsX3RheGVzIjowfSx7ImNvZGUiOiJFbnZvaS1kZS1kb2N1bWVudHMtIiwibGFiZWwiOiJFbnZvaSBkZSBkb2N1bWVudHMgIiwic3ViX2d1YXJhbnRlZXMiOltdLCJ0b3RhbF90YXhlcyI6MH1dLCJhZGRvbnMiOltdLCJhcHBsaWVkX2FkZG9ucyI6MCwicHJvZHVjdF9jb2RlIjoyMjA1LCJxdW90ZV9pZCI6MTkwODUsIm5vdGUiOm51bGwsInNwb3VzZV9tYXhfYWdlIjowLCJjaGlsZF9tYXhfYWdlIjowLCJ2ZWhpY3VsZV9tYXhfYWdlIjowLCJhZHVsdHN1cHBfbWF4X2FnZSI6MCwiZGV2aXNfZmlsZV9leGlzdHMiOjAsImRlc3RpbmF0aW9uX2xhYmVsIjoiVG91cyBsZXMgcGF5cyBtZW1icmVzIGRlIGxcdTIwMTllc3BhY2UgU2NoZW5nZW4iLCJvbGRlc3RfYWdlIjpudWxsLCJ0cmF2ZWwiOnsidHJhdmVsZXJzIjp7InR5cGVzIjp7ImNoaWxkcmVuXzBfMTkiOjAsImFkdWx0XzE5XzY2IjoxLCJhZHVsdF82Nl83NiI6MCwic2VuaW9yXzc2XzgxIjowfSwib2xkZXN0X3RyYXZlbGVyX2FnZSI6MzAsImNvbXBvc2l0aW9uIjoic2luZ2xlIn0sInByb2R1Y3RfY29kZSI6MjIwNSwiZGVzdGluYXRpb25fYXJlYSI6IlRvdXMgbGVzIHBheXMgbWVtYnJlcyBkZSBsXHUyMDE5ZXNwYWNlIFNjaGVuZ2VuIiwic3RhcnRfZGF0ZSI6IjIwMjctMDEtMDciLCJlbmRfZGF0ZSI6IjIwMjctMDctMTAiLCJjb21wb3NpdGlvbiI6InNpbmdsZSJ9LCJjdXJyZW5jeSI6IkZyYW5jIENGQSIsImxhbmd1YWdlIjoiZW4ifX0.QmOtfFc_IJWWhtHiUK2bZ0_2RVVn1QDHi-SBwDADiv0\",\n    \"agent_scope\": \"\",\n    \"policy_holder\": [\n        {\n            \"title\": \"M\",\n            \"first_name\": \"PRENOMtest1\",\n            \"last_name\": \"NOMtest1\",\n            \"birth_date\": \"1997-08-08\",\n            \"email\": \"younesstest@email.com\",\n            \"is_policy_beneficiary\": 0 // SI SOUSCRIPTEUR EST BENEFICIAIRE 1 SINON\n        }\n    ],\n    \"beneficiaries\": [\n        {\n            \"title\": \"M\",\n            \"first_name\": \"PRENOMtest1\",\n            \"last_name\": \"NOMtest1\",\n            \"birth_date\": \"1997-08-08\",\n            \"email\": \"MAIL1@email.com\",\n            \"destination_country\": \"Morocco\"\n        }\n    ],\n    \"consents\": [],\n    \"payment\": {\n        \"type\": \"MANAGED_BY_PARTNER\"\n    },\n    \"contract_number\":\"REFERENCE EXTERNE\", // optionnelle\n    \"addons\": []\n}\n"
+        },
+        "url": {
+          "raw": "{{base_url}}travel/policies",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "policies"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04 - Get Policy Data",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "policy_id",
+            "value": "",
+            "type": "default",
+            "disabled": true
+          },
+          {
+            "key": "customer_email",
+            "value": "hicham.errihani@siway.ma",
+            "type": "default"
+          },
+          {
+            "key": "holder_last_name",
+            "value": "",
+            "type": "default",
+            "disabled": true
+          },
+          {
+            "key": "holder_birthdate",
+            "value": "",
+            "type": "default",
+            "disabled": true
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}travel/policies/85589",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "policies",
+            "85589"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05 - Get Certificate",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"OM Ghana ecobank - v2 - quote request - Success - status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "",
+              "const jsonData = pm.response.json();",
+              "",
+              "jsonData.products.forEach(function(product) {",
+              "    if (product.name == \"Product 1\") {",
+              "        pm.environment.set('quoting_ref', product.quote_code);",
+              "        pm.environment.set('price', product.prices.price_after_discount_incl_tax);",
+              "    } ",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var date = (new Date()).toISOString().split('T')[0];\r",
+              "console.log(date)  \r",
+              "pm.environment.set(\"today\",date);\r",
+              "\r",
+              "\r",
+              "var dateNow = new Date();  \r",
+              "var twoWeeksFutureDate = new Date(dateNow.setDate(dateNow.getDate() + 14)).toISOString().split('T')[0];\r",
+              "postman.setEnvironmentVariable(\"start_date\", twoWeeksFutureDate);\r",
+              "\r",
+              "\r",
+              "var dateNow = new Date();  \r",
+              "var twoWeeksFutureDate = new Date(dateNow.setDate(dateNow.getDate() + 21)).toISOString().split('T')[0];\r",
+              "postman.setEnvironmentVariable(\"end_date\", twoWeeksFutureDate);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IkFUMjAxODA1MDkifQ.eyJybG0iOiJjbGllbnQiLCJjZWkiOiI5MzA1NzM4OCIsInNjb3BlIjoidXJuOmF4YS5wYXJ0bmVycy5zYWxlcy5pbmRpdmlkdWFsLnRyYXZlbC5xdW90ZXNyZXF1ZXN0cy53cml0ZSB1cm46YXhhLnBhcnRuZXJzLnNhbGVzLmluZGl2aWR1YWwudHJhdmVsLnBvbGljaWVzLndyaXRlIiwiaXNzIjoiaHR0cHM6XC9cL21hYW0tc3RnLmF4YS5jb21cL21hYW1cL3YyIiwiZXhwIjoxNjIzMjM2MzAwLCJpYXQiOjE2MjMyMzI3MDAsImp0aSI6IjIxMGQzYmI2LWJmMDUtNDI3MC05Y2U5LWNhZDI5OWY3MzE1ZiIsImNsaWVudF9pZCI6IjY3YTJhYjlhIn0.RlDKNvfhjqP_BL-BtMGGYL4IQHMH1BtP6cW8EvapVjK9FuvZk2eB24SAFyO4JcjJjtKTptZFl_97xoVBZAWIEv9KOwPq7ScQhrdDKufyyN3IuxBqoUdeSCmFRAuY_3LnElo_FjaYlFTw6ivfPJ5eAF4GqjFigRRHHY0rAAU_bibaU7jZlmm9tO3ys3TqXp6iXnEOL8i4miaMD0Ky3DaGBNzUs9S945JE7_3vf0S-FHK_F-59Y86CmN_INHK5jeD-HnGI3e7C2i16VHRT2i_PxffwnMwAt-aZDDBwmJtW0Mym7K5iCi8w9JgVvBzR6mrKYOkgiQA38rFKX7qMgDJz8Q"
+          },
+          {
+            "key": "x-quote-mode",
+            "value": "LIVE",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{base_url}}travel/policies/85589/certificate",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "policies",
+            "85589",
+            "certificate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06 - Update Policy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"start_date\": \"2027-02-07\",\r\n    \"end_date\": \"2027-09-10\",\r\n    \"policy_holder\": [\r\n        {\r\n            \r\n            \"id\": 3196607,\r\n            \"policy_holder_title\": \"M\",\r\n            \"policy_holder_first_name\": \"PRENOM23\",\r\n            \"policy_holder_last_name\": \"NOM23\",\r\n            \r\n            \"policy_holder_email\": \"EMAIL3@email.com\"\r\n        \r\n        }\r\n    ],\r\n    \"beneficiaries\": [\r\n        {\r\n            \"id\": 3216581,\r\n            \"title\": \"M\",\r\n            \"first_name\": \"PRENOM2\",\r\n            \"last_name\": \"NOM2\",\r\n            \"email\": \"MAIL2@email.com\",\r\n            \"birth_date\": \"1997-08-08\"\r\n        \r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}travel/policies/2532648",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "policies",
+            "2532648"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "07 - Cancel Policy",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"cancellation_reason\": \"TEST RAISON D'ANNULATION 2\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}travel/policies/85589/cancel",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "policies",
+            "85589",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "08 - Policies by Date",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IkFUMjAxODA1MDkifQ.eyJybG0iOiJjbGllbnQiLCJjZWkiOiI5MzA1NzM4OCIsInNjb3BlIjoidXJuOmF4YS5wYXJ0bmVycy5zYWxlcy5pbmRpdmlkdWFsLnRyYXZlbC5xdW90ZXNyZXF1ZXN0cy53cml0ZSB1cm46YXhhLnBhcnRuZXJzLnNhbGVzLmluZGl2aWR1YWwudHJhdmVsLnBvbGljaWVzLndyaXRlIiwiaXNzIjoiaHR0cHM6XC9cL21hYW0tc3RnLmF4YS5jb21cL21hYW1cL3YyIiwiZXhwIjoxNjIzMjM2MzAwLCJpYXQiOjE2MjMyMzI3MDAsImp0aSI6IjIxMGQzYmI2LWJmMDUtNDI3MC05Y2U5LWNhZDI5OWY3MzE1ZiIsImNsaWVudF9pZCI6IjY3YTJhYjlhIn0.RlDKNvfhjqP_BL-BtMGGYL4IQHMH1BtP6cW8EvapVjK9FuvZk2eB24SAFyO4JcjJjtKTptZFl_97xoVBZAWIEv9KOwPq7ScQhrdDKufyyN3IuxBqoUdeSCmFRAuY_3LnElo_FjaYlFTw6ivfPJ5eAF4GqjFigRRHHY0rAAU_bibaU7jZlmm9tO3ys3TqXp6iXnEOL8i4miaMD0Ky3DaGBNzUs9S945JE7_3vf0S-FHK_F-59Y86CmN_INHK5jeD-HnGI3e7C2i16VHRT2i_PxffwnMwAt-aZDDBwmJtW0Mym7K5iCi8w9JgVvBzR6mrKYOkgiQA38rFKX7qMgDJz8Q"
+          },
+          {
+            "key": "x-quote-mode",
+            "value": "LIVE",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"start_date\": \"2024-01-01\",\r\n    \"end_date\": \"2025-02-06\"\r\n}\r\n"
+        },
+        "url": {
+          "raw": "{{base_url}}travel/getPoliciesByDate",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "getPoliciesByDate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "09 - Get Plans",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"OM Ghana ecobank - v2 - quote request - Success - status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "",
+              "const jsonData = pm.response.json();",
+              "",
+              "jsonData.products.forEach(function(product) {",
+              "    if (product.name == \"Product 1\") {",
+              "        pm.environment.set('quoting_ref', product.quote_code);",
+              "        pm.environment.set('price', product.prices.price_after_discount_incl_tax);",
+              "    } ",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "var date = (new Date()).toISOString().split('T')[0];\r",
+              "console.log(date)  \r",
+              "pm.environment.set(\"today\",date);\r",
+              "\r",
+              "\r",
+              "var dateNow = new Date();  \r",
+              "var twoWeeksFutureDate = new Date(dateNow.setDate(dateNow.getDate() + 14)).toISOString().split('T')[0];\r",
+              "postman.setEnvironmentVariable(\"start_date\", twoWeeksFutureDate);\r",
+              "\r",
+              "\r",
+              "var dateNow = new Date();  \r",
+              "var twoWeeksFutureDate = new Date(dateNow.setDate(dateNow.getDate() + 21)).toISOString().split('T')[0];\r",
+              "postman.setEnvironmentVariable(\"end_date\", twoWeeksFutureDate);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3ODA5OTU5MzYsIm5iZiI6MTc4MDk5NTkzNiwiZXhwIjoxNzgwOTk5NTM2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiQUZSSV9DQU1FUk9VTiIsInR5cGUiOiJ0b2tlbiJ9fQ.WreJQXKMb9T6noEH14yi8XBjP0rx4CdyyCYRBuFHdTs",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept-Language",
+            "value": "en"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IkFUMjAxODA1MDkifQ.eyJybG0iOiJjbGllbnQiLCJjZWkiOiI5MzA1NzM4OCIsInNjb3BlIjoidXJuOmF4YS5wYXJ0bmVycy5zYWxlcy5pbmRpdmlkdWFsLnRyYXZlbC5xdW90ZXNyZXF1ZXN0cy53cml0ZSB1cm46YXhhLnBhcnRuZXJzLnNhbGVzLmluZGl2aWR1YWwudHJhdmVsLnBvbGljaWVzLndyaXRlIiwiaXNzIjoiaHR0cHM6XC9cL21hYW0tc3RnLmF4YS5jb21cL21hYW1cL3YyIiwiZXhwIjoxNjIzMjM2MzAwLCJpYXQiOjE2MjMyMzI3MDAsImp0aSI6IjIxMGQzYmI2LWJmMDUtNDI3MC05Y2U5LWNhZDI5OWY3MzE1ZiIsImNsaWVudF9pZCI6IjY3YTJhYjlhIn0.RlDKNvfhjqP_BL-BtMGGYL4IQHMH1BtP6cW8EvapVjK9FuvZk2eB24SAFyO4JcjJjtKTptZFl_97xoVBZAWIEv9KOwPq7ScQhrdDKufyyN3IuxBqoUdeSCmFRAuY_3LnElo_FjaYlFTw6ivfPJ5eAF4GqjFigRRHHY0rAAU_bibaU7jZlmm9tO3ys3TqXp6iXnEOL8i4miaMD0Ky3DaGBNzUs9S945JE7_3vf0S-FHK_F-59Y86CmN_INHK5jeD-HnGI3e7C2i16VHRT2i_PxffwnMwAt-aZDDBwmJtW0Mym7K5iCi8w9JgVvBzR6mrKYOkgiQA38rFKX7qMgDJz8Q"
+          },
+          {
+            "key": "x-quote-mode",
+            "value": "LIVE",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{base_url}}travel/plans",
+          "host": [
+            "{{base_url}}travel"
+          ],
+          "path": [
+            "plans"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpYXQiOjE3Njc2MTk4NzYsIm5iZiI6MTc2NzYxOTg3NiwiZXhwIjoxNzY3NjIzNDc2LCJkYXRhIjp7ImFwcGxpY2F0aW9uX2lkIjoiT01fUldBTkRBIiwidHlwZSI6InRva2VuIn19.pnF2CJILyLx77zxEhcDHJ-UEpJ2TRyDSnKsm_NglJ-g",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://agent-distribution-channel.com/api/v1/index.php/"
+    }
+  ]
+}

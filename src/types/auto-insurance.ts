@@ -15,6 +15,8 @@ export interface AutoPrimeDetails {
 export interface AutoTarifRow {
   puissance_essence: string | null;
   puissance_diesel: string | null;
+  /** Tranche de cylindrée (catégories moto 5A), à la place de l'énergie / CV. */
+  caracteristique?: string | null;
   details_prime: AutoPrimeDetails;
 }
 
@@ -62,8 +64,8 @@ export interface AutoQuoteFormInput {
   zoneNom: string;
   categoryId: string;
   durationLabel: string;
-  fuelType: AutoFuelType;
-  /** Libellé de tranche issu des tarifs (ex. « 7 à 10 CV »). */
+  fuelType?: AutoFuelType;
+  /** Libellé de tranche issu des tarifs (ex. « 7 à 10 CV » ou cylindrée). */
   powerLabel: string;
   /** CV représentatif pour le DTA et l'affichage récap. */
   powerCv: number;

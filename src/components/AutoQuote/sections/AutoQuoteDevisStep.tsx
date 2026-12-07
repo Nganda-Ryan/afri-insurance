@@ -2,7 +2,10 @@
 
 import { QuoteDownloadStep } from "@/components/Quote/sections/QuoteDownloadStep";
 import { formatAutoAmount } from "@/lib/auto/format-auto-amount";
-import { isAutoMotoCategory } from "@/lib/auto/calculate-auto-quote";
+import {
+  isAutoCylindreeCategory,
+  isAutoMotoCategory,
+} from "@/lib/auto/calculate-auto-quote";
 import {
   buildQuoteDocument,
 } from "@/lib/quote/download-quote-document";
@@ -15,6 +18,7 @@ interface AutoQuoteDevisStepProps {
 
 export function AutoQuoteDevisStep({ quote, onBack }: AutoQuoteDevisStepProps) {
   const isMoto = isAutoMotoCategory(quote.zoneNom, quote.categoryId);
+  const isCylindree = isAutoCylindreeCategory(quote.zoneNom, quote.categoryId);
   const amount = formatAutoAmount(quote.breakdown.total_a_payer, quote.devise);
 
   const lines: Array<{ label: string; value: string }> = [
@@ -25,16 +29,21 @@ export function AutoQuoteDevisStep({ quote, onBack }: AutoQuoteDevisStepProps) {
   if (quote.durationLabel) {
     lines.push({ label: "Durée", value: quote.durationLabel });
   }
-  if (quote.fuelType) {
+  if (quote.fuelType && !isCylindree) {
     lines.push({
       label: "Énergie",
       value: quote.fuelType === "diesel" ? "Diesel" : "Essence",
     });
   }
-  if (quote.powerLabel) {
+  if (isCylindree && (quote.motoCharacteristic || quote.powerLabel)) {
+    lines.push({
+      label: "Cylindrée",
+      value: quote.motoCharacteristic ?? quote.powerLabel ?? "",
+    });
+  } else if (quote.powerLabel) {
     lines.push({ label: "Puissance fiscale", value: quote.powerLabel });
   }
-  if (quote.motoCharacteristic) {
+  if (!isCylindree && quote.motoCharacteristic) {
     lines.push({ label: "Caractéristique", value: quote.motoCharacteristic });
   }
   if (!isMoto) {

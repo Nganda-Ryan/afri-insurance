@@ -20,7 +20,8 @@ export function parseAutoQuoteFormFromSearchParams(
   if (!zoneNom || !categoryId) return null;
 
   const fuelRaw = sp.get(URL_PARAM_AUTO_FUEL)?.trim();
-  const fuelType: AutoFuelType = fuelRaw === "diesel" ? "diesel" : "essence";
+  const fuelType: AutoFuelType | undefined =
+    fuelRaw === "diesel" ? "diesel" : fuelRaw === "essence" ? "essence" : undefined;
   const powerLabel = sp.get(URL_PARAM_AUTO_POWER_LABEL)?.trim() ?? "";
   const powerRaw = sp.get(URL_PARAM_AUTO_POWER);
   const powerCv = powerRaw != null ? Number.parseInt(powerRaw, 10) : 0;
@@ -36,7 +37,11 @@ export function parseAutoQuoteFormFromSearchParams(
     motoCharacteristic,
   };
 
-  if (motoCharacteristic) return form;
+  if (motoCharacteristic) {
+    if (!form.durationLabel && !form.powerLabel) return form;
+    if (!form.durationLabel) return null;
+    return form;
+  }
   if (!form.durationLabel || !powerLabel) return null;
   return form;
 }
@@ -61,12 +66,17 @@ export function buildAutoQuoteWizardSearchParams(opts: {
   sp.set(URL_PARAM_AUTO_CATEGORY, opts.form.categoryId);
 
   if (opts.form.motoCharacteristic) {
+    if (opts.form.durationLabel) {
+      sp.set(URL_PARAM_AUTO_DURATION, opts.form.durationLabel);
+    }
     sp.set(URL_PARAM_AUTO_MOTO, opts.form.motoCharacteristic);
     return sp;
   }
 
   sp.set(URL_PARAM_AUTO_DURATION, opts.form.durationLabel);
-  sp.set(URL_PARAM_AUTO_FUEL, opts.form.fuelType);
+  if (opts.form.fuelType) {
+    sp.set(URL_PARAM_AUTO_FUEL, opts.form.fuelType);
+  }
   sp.set(URL_PARAM_AUTO_POWER_LABEL, opts.form.powerLabel);
   sp.set(URL_PARAM_AUTO_POWER, String(opts.form.powerCv));
   return sp;

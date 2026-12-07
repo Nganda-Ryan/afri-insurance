@@ -49,3 +49,21 @@ export function powerCvMatchesLabel(
   if (!range || !Number.isFinite(powerCv) || powerCv <= 0) return false;
   return powerCv >= range.min && powerCv <= range.max;
 }
+
+/**
+ * CV pour le DTA moto : uniquement si la tranche l'indique, ou si la cylindrée
+ * dépasse 2 CV (à partir de 176 cm³). Ne pas lire les cm³ comme des CV.
+ */
+export function dtaCvFromCylindreeLabel(label: string | null | undefined): number {
+  if (!label?.trim()) return 0;
+
+  const explicitCv = label.match(/\((\d+)\s*CV\)/i);
+  if (explicitCv) return Number.parseInt(explicitCv[1], 10);
+
+  if (/Supérieur\s+à\s+625/i.test(label)) return 3;
+
+  const cm3Range = label.match(/(\d+)\s*cm3\s*à\s*(\d+)/i);
+  if (cm3Range && Number.parseInt(cm3Range[1], 10) >= 176) return 3;
+
+  return 0;
+}

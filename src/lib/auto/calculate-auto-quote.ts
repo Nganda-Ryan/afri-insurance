@@ -1,5 +1,6 @@
 import { AUTO_INSURANCE_PRODUCT_DATA } from "@/lib/constants/auto_insurance";
 import {
+  dtaCvFromCylindreeLabel,
   powerCvMatchesLabel,
   representativePowerCvFromLabel,
 } from "@/lib/auto/parse-power-range";
@@ -37,7 +38,20 @@ function powerLabelForTarif(
   tarif: AutoTarifRow,
   fuelType: AutoQuoteFormInput["fuelType"],
 ): string | null {
-  return fuelType === "diesel" ? tarif.puissance_diesel : tarif.puissance_essence;
+  if (tarif.caracteristique) return tarif.caracteristique;
+  if (fuelType === "diesel") return tarif.puissance_diesel;
+  return tarif.puissance_essence;
+}
+
+function durationUsesCylindree(tarifs: AutoTarifRow[]): boolean {
+  return tarifs.some((tarif) => Boolean(tarif.caracteristique));
+}
+
+function findCylindreeTarif(
+  tarifs: AutoTarifRow[],
+  characteristic: string,
+): AutoTarifRow | undefined {
+  return tarifs.find((tarif) => tarif.caracteristique === characteristic);
 }
 
 function findTarifRowByLabel(
@@ -140,6 +154,32 @@ export function calculateAutoQuote(
   const duration = category.durees?.find((d) => d.label === input.durationLabel);
   if (!duration) return null;
 
+  if (durationUsesCylindree(duration.tarifs)) {
+    const characteristic =
+      input.motoCharacteristic || input.powerLabel;
+    const tarif = findCylindreeTarif(duration.tarifs, characteristic);
+    if (!tarif?.caracteristique) return null;
+
+    const powerCv = dtaCvFromCylindreeLabel(tarif.caracteristique);
+    const dta = findDtaAmount(category.dta_table, powerCv);
+
+    return {
+      zoneNom: zone.nom,
+      categoryId: category.id,
+      categoryNom: category.nom,
+      categoryDescription: category.description,
+      durationLabel: duration.label,
+      durationJours: duration.jours,
+      powerCv,
+      powerLabel: tarif.caracteristique,
+      motoCharacteristic: tarif.caracteristique,
+      devise,
+      breakdown: buildBreakdown(tarif.details_prime, dta),
+    };
+  }
+
+  if (!input.fuelType) return null;
+
   const tarif = input.powerLabel
     ? findTarifRowByLabel(duration.tarifs, input.fuelType, input.powerLabel)
     : findTarifRow(duration.tarifs, input.fuelType, input.powerCv);
@@ -214,6 +254,35 @@ export function isAutoMotoCategory(zoneNom: string, categoryId: string): boolean
   return Boolean(category?.tarifs_motos?.length);
 }
 
+export function isAutoCylindreeCategory(
+  zoneNom: string,
+  categoryId: string,
+): boolean {
+  const zone = findZone(zoneNom);
+  const category = zone ? findCategory(zone, categoryId) : undefined;
+  return (
+    category?.durees?.some((duration) =>
+      durationUsesCylindree(duration.tarifs),
+    ) ?? false
+  );
+}
+
+export function getAutoCylindreeOptions(
+  zoneNom: string,
+  categoryId: string,
+  durationLabel: string,
+) {
+  const zone = findZone(zoneNom);
+  const category = zone ? findCategory(zone, categoryId) : undefined;
+  const duration = category?.durees?.find((d) => d.label === durationLabel);
+  if (!duration) return [];
+
+  return duration.tarifs
+    .map((tarif) => tarif.caracteristique)
+    .filter((label): label is string => Boolean(label))
+    .map((label) => ({ value: label, label }));
+}
+
 export function getAutoPowerOptions(
   zoneNom: string,
   categoryId: string,
@@ -223,7 +292,7 @@ export function getAutoPowerOptions(
   const zone = findZone(zoneNom);
   const category = zone ? findCategory(zone, categoryId) : undefined;
   const duration = category?.durees?.find((d) => d.label === durationLabel);
-  if (!duration) return [];
+  if (!duration || durationUsesCylindree(duration.tarifs)) return [];
 
   return duration.tarifs
     .map((tarif) => powerLabelForTarif(tarif, fuelType))
@@ -237,6 +306,7 @@ export function getAutoFuelTypeOptions(
   durationLabel: string,
 ) {
   const options: { value: AutoFuelType; label: string }[] = [];
+  if (isAutoCylindreeCategory(zoneNom, categoryId)) return options;
   if (
     getAutoPowerOptions(zoneNom, categoryId, durationLabel, "essence").length
   ) {

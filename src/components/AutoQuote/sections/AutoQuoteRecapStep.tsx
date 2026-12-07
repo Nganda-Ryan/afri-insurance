@@ -4,7 +4,10 @@ import { QuoteAmountBreakdownTable } from "@/components/Quote/layout/QuoteAmount
 import { QuoteStepNavigation } from "@/components/Quote/layout/QuoteStepNavigation";
 import { getAutoBreakdownTableRows } from "@/lib/auto/auto-breakdown-display";
 import type { AutoQuoteResult } from "@/types/auto-insurance";
-import { isAutoMotoCategory } from "@/lib/auto/calculate-auto-quote";
+import {
+  isAutoCylindreeCategory,
+  isAutoMotoCategory,
+} from "@/lib/auto/calculate-auto-quote";
 
 interface AutoQuoteRecapStepProps {
   quote: AutoQuoteResult;
@@ -30,6 +33,7 @@ export function AutoQuoteRecapStep({
 }: AutoQuoteRecapStepProps) {
   const { breakdown, devise } = quote;
   const isMoto = isAutoMotoCategory(quote.zoneNom, quote.categoryId);
+  const isCylindree = isAutoCylindreeCategory(quote.zoneNom, quote.categoryId);
   const breakdownTableRows = getAutoBreakdownTableRows(breakdown, devise, { isMoto });
 
   return (
@@ -48,16 +52,22 @@ export function AutoQuoteRecapStep({
             {quote.durationLabel ? (
               <RecapRow label="Durée" value={quote.durationLabel} />
             ) : null}
-            {quote.fuelType ? (
+            {quote.fuelType && !isCylindree ? (
               <RecapRow
                 label="Énergie"
                 value={quote.fuelType === "diesel" ? "Diesel" : "Essence"}
               />
             ) : null}
-            {quote.powerLabel ? (
+            {isCylindree && (quote.motoCharacteristic || quote.powerLabel) ? (
+              <RecapRow
+                label="Cylindrée"
+                value={quote.motoCharacteristic ?? quote.powerLabel ?? ""}
+              />
+            ) : null}
+            {!isCylindree && quote.powerLabel ? (
               <RecapRow label="Puissance fiscale" value={quote.powerLabel} />
             ) : null}
-            {quote.motoCharacteristic ? (
+            {!isCylindree && quote.motoCharacteristic ? (
               <RecapRow label="Caractéristique" value={quote.motoCharacteristic} />
             ) : null}
           </div>

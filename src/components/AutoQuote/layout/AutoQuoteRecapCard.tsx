@@ -24,12 +24,16 @@ export function AutoQuoteRecapCard({ quote }: AutoQuoteRecapCardProps) {
           ...(quote.durationLabel
             ? [{ label: "Durée", value: quote.durationLabel }]
             : []),
-          ...(quote.powerLabel
-            ? [{ label: "Puissance", value: quote.powerLabel }]
-            : []),
           ...(quote.motoCharacteristic
-            ? [{ label: "Véhicule", value: quote.motoCharacteristic }]
-            : []),
+            ? [
+                {
+                  label: quote.fuelType ? "Véhicule" : "Cylindrée",
+                  value: quote.motoCharacteristic,
+                },
+              ]
+            : quote.powerLabel
+              ? [{ label: "Puissance", value: quote.powerLabel }]
+              : []),
         ].map(({ label, value, highlight, large }) => (
           <div
             key={label}
